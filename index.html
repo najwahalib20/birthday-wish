@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Favourite Girl! ✨ — 18.12</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Coquette & Romantic Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Parisienne&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --coquette-bg: #fff5f9;
+      --coquette-pink: #f8c8dc;
+      --coquette-rose: #d96b94;
+      --coquette-berry: #9e3b60;
+      --coquette-cream: #fffdfd;
+      --coquette-ink: #4b2836;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--coquette-ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--coquette-bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 224, 236, 0.92) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(255, 238, 245, 0.95) 0%, transparent 45%),
+        radial-gradient(rgba(217, 107, 148, 0.14) 1.25px, transparent 1.25px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .font-script {
+      font-family: 'Parisienne', cursive;
+    }
+
+    .font-serif-coquette {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+
+    /* Lace & ribbon accents */
+    .lace-border {
+      position: relative;
+      background: rgba(255, 253, 253, 0.93);
+      border: 1.5px solid rgba(217, 107, 148, 0.28);
+      box-shadow: 0 18px 42px rgba(180, 82, 118, 0.11);
+    }
+
+    .lace-top-trim {
+      height: 10px;
+      background-image: radial-gradient(circle at 10px 0, transparent 7px, #f7c5d8 7.5px, #f7c5d8 9.5px, transparent 10px);
+      background-size: 20px 10px;
+      opacity: 0.88;
+    }
+
+    .ribbon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #fff8fb 0%, #ffe6f0 100%);
+      border: 1px solid rgba(217, 107, 148, 0.35);
+      box-shadow: 0 4px 12px rgba(217, 107, 148, 0.12);
+    }
+
+    /* Ambient floating hearts and ribbons */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: riseSoft linear infinite;
+    }
+
+    @keyframes riseSoft {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(24px) rotate(320deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Envelope Opening Screen */
+    #giftCover {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at top, #fff8fb 0%, #fde3ee 58%, #fad0e2 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.75s ease, visibility 0.75s ease, transform 0.75s ease;
+    }
+
+    #giftCover.opened {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      position: relative;
+      width: 272px;
+      height: 180px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, #ffffff 0%, #fff2f7 100%);
+      border: 2px solid rgba(217, 107, 148, 0.35);
+      box-shadow: 0 22px 48px rgba(176, 74, 112, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      overflow: hidden;
+      animation: swayGentle 3.2s ease-in-out infinite;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54%;
+      background: linear-gradient(180deg, #fce2ed 0%, #f8c6db 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      border-bottom: 1px solid rgba(217, 107, 148, 0.25);
+    }
+
+    .envelope-bow {
+      position: relative;
+      z-index: 2;
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1.5px solid #f0b4cc;
+      box-shadow: 0 8px 18px rgba(184, 72, 114, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-top: 14px;
+    }
+
+    @keyframes swayGentle {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
+    }
+
+    /* Polaroid Cards */
+    .polaroid-card {
+      background: #ffffff;
+      padding: 12px 12px 16px 12px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(217, 107, 148, 0.24);
+      box-shadow: 0 14px 30px rgba(158, 59, 96, 0.11);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow: 0 20px 38px rgba(158, 59, 96, 0.19);
+    }
+
+    .polaroid-photo-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 11px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #ffe6f0 0%, #fff4f8 100%);
+      border: 1px dashed rgba(217, 107, 148, 0.35);
+      cursor: pointer;
+    }
+
+    .polaroid-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      background: linear-gradient(145deg, #ffe8f1 0%, #fff6fa 100%);
+      color: var(--coquette-berry);
+    }
+
+    .photo-fallback.hidden-fallback {
+      display: none;
+    }
+
+    /* December 18 highlight */
+    .day-1812 {
+      background: linear-gradient(135deg, #eb7ca5, #c84b79);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(200, 75, 121, 0.35);
+      transform: scale(1.08);
+    }
+
+    /* Scroll reveal */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .fade-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lightbox Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(66, 28, 44, 0.74);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    /* Heart burst particles */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      font-size: 22px;
+      animation: burstOut 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstOut {
+      0% {
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* Toast Notification */
+    #sweetToast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 95;
+      background: linear-gradient(135deg, #b84872, #df7ba0);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(184, 72, 114, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    #sweetToast.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Floating Coquette Mini Music Player */
+    .music-widget {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px 8px 9px;
+      border-radius: 9999px;
+      background: rgba(255, 248, 251, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(217, 107, 148, 0.36);
+      box-shadow: 0 12px 28px rgba(158, 59, 96, 0.18);
+      max-width: calc(100vw - 32px);
+    }
+
+    .vinyl-disc {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at center, #ffe3ee 0 6px, #c95f86 6.5px 9px, #4b2836 9.5px 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(75, 40, 54, 0.22);
+    }
+
+    .vinyl-disc.spinning {
+      animation: spinVinyl 4s linear infinite;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-btn-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffe3ee;
+      color: #943358;
+      font-size: 13px;
+      border: 1px solid rgba(217, 107, 148, 0.28);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .music-btn-circle:hover {
+      background: #fbd0e1;
+      transform: scale(1.06);
+    }
+
+    .music-btn-circle:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+  <!-- Ambient floating ribbons and hearts -->
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+  <!-- 1. ENVELOPE OPENING SCREEN -->
+  <div id="giftCover">
+    <span class="ribbon-pill text-xs font-semibold tracking-widest uppercase text-[#9e3b60] mb-3">
+      <span>🎀</span>
+      <span>18.12 • Coquette Envelope</span>
+      <span>🎀</span>
+    </span>
+    <h1 class="font-script text-5xl sm:text-6xl text-[#9e3b60] mb-6 leading-tight">
+      Happy Birthday, Baby!
+    </h1>
+
+    <div class="envelope-card" aria-hidden="true">
+      <div class="envelope-flap"></div>
+      <div class="envelope-bow">🎀</div>
+      <span class="relative z-10 mt-2 font-serif-coquette italic text-lg font-semibold text-[#9e3b60]">
+        18.12 • Special Gift
+      </span>
+    </div>
+
+    <button
+      id="openGiftBtn"
+      type="button"
+      class="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#d8638d] to-[#eb8cb0] text-white font-semibold text-base shadow-lg shadow-[#d8638d]/30 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+    >
+      Buka Hadiah 🎀
+    </button>
+  </div>
+
+  <!-- MAIN VIEW-ONLY BIRTHDAY GIFT -->
+  <main id="mainGift" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16" contenteditable="false">
+    <!-- HEADER & DECEMBER CALENDAR -->
+    <header class="pt-12 sm:pt-16 pb-8 text-center fade-up">
+      <div class="ribbon-pill text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#9e3b60] mb-4">
+        <span>🎀</span>
+        <span>18.12 • Birthday Girl</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="font-serif-coquette text-4xl sm:text-6xl font-bold text-[#943358] leading-tight mb-3">
+        Happy Birthday, My Favourite Girl! ✨
+      </h1>
+      <p class="text-sm sm:text-base text-[#7a495c] max-w-xl mx-auto mb-8">
+        Hadiah kecil penuh cinta, reben manis, dan kenangan indah untuk baby sayang sempena 18.12. 💕
+      </p>
+
+      <!-- Mini December Calendar Highlighting 18.12 -->
+      <div class="lace-border rounded-3xl max-w-md mx-auto overflow-hidden">
+        <div class="lace-top-trim"></div>
+        <div class="p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span class="text-sm">🎀</span>
+            <h2 class="font-serif-coquette text-2xl font-bold text-[#943358] tracking-wide">
+              Disember • 18.12
+            </h2>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#ffe3ee] text-[#9e3b60] text-xs font-bold">
+              18.12 💖
+            </span>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold text-[#9e5b74] mb-2">
+            <span>Ah</span><span>Is</span><span>Se</span><span>Ra</span><span>Kh</span><span>Ju</span><span>Sa</span>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1.5 text-center text-xs sm:text-sm text-[#5c3343]">
+            <span class="py-1.5 rounded-xl"></span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">1</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">2</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">3</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">4</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">5</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">6</span>
+
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">7</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">8</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">9</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">10</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">11</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">12</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">13</span>
+
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">14</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">15</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">16</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">17</span>
+            <span class="py-1.5 rounded-xl day-1812" title="18.12 Birthday Girl!">18</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">19</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">20</span>
+
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">21</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">22</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">23</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">24</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">25</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">26</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">27</span>
+
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">28</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">29</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">30</span>
+            <span class="py-1.5 rounded-xl hover:bg-[#ffeaf2]">31</span>
+            <span class="py-1.5 rounded-xl"></span>
+            <span class="py-1.5 rounded-xl"></span>
+            <span class="py-1.5 rounded-xl"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 5-PHOTO POLAROID GALLERY -->
+    <section id="gallery" class="py-8 fade-up">
+      <div class="text-center mb-6">
+        <span class="text-2xl">📸</span>
+        <h2 class="font-serif-coquette text-3xl sm:text-5xl font-bold text-[#943358] mt-1">
+          5 Foto Kenangan Manis
+        </h2>
+        <p class="text-xs sm:text-sm text-[#7a495c] mt-1">
+          Klik foto untuk buka paparan penuh atau tekan <strong>Simpan Foto (Save)</strong> 💗
+        </p>
+      </div>
+
+      <!-- Subtle Local Photo Loader Helper Box -->
+      <div class="lace-border rounded-2xl p-4 sm:p-5 max-w-3xl mx-auto mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-[#943358] flex items-center gap-1.5">
+              <span>🎀</span>
+              <span>Muat Foto Dari Peranti (Auto-Padan Nama Fail / Slot 1–5)</span>
+            </p>
+            <p id="helperStatusText" class="text-xs text-[#7a495c] mt-0.5">
+              Pilih foto dari peranti atau letak fail gambar dalam folder yang sama dengan <code class="font-semibold">index.html</code>.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <label class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#d8638d] to-[#eb8cb0] text-white text-xs font-bold shadow-sm hover:opacity-95 transition-opacity cursor-pointer">
+              <span>🌸</span>
+              <span>Pilih 5 Foto</span>
+              <input id="bulkPhotoInput" type="file" accept="image/*" multiple class="sr-only" />
+            </label>
+            <button
+              id="resetLocalPhotosBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-full bg-[#ffe8f1] hover:bg-[#fbd2e3] text-[#943358] text-xs font-bold transition-colors cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
+        <!-- Slot 1 -->
+        <article
+          class="polaroid-card lg:-rotate-2"
+          data-slot="0"
+          data-default-src="GEM_PHOTO_B9DEB861-6B66-4F95-9C5C-4FE3BB30B6FF_L0_001_6DF0B6D9-2B13-4707-98CD-57B79BA9BA06_8737152f-3cf2-4634-9ee1-a09873faa441.jpeg"
+          data-src="GEM_PHOTO_B9DEB861-6B66-4F95-9C5C-4FE3BB30B6FF_L0_001_6DF0B6D9-2B13-4707-98CD-57B79BA9BA06_8737152f-3cf2-4634-9ee1-a09873faa441.jpeg"
+          data-download="Foto_1_18_12.jpeg"
+          data-label="Foto 1 • 18.12"
+        >
+          <div class="polaroid-photo-box" title="Buka paparan penuh">
+            <img
+              src="GEM_PHOTO_B9DEB861-6B66-4F95-9C5C-4FE3BB30B6FF_L0_001_6DF0B6D9-2B13-4707-98CD-57B79BA9BA06_8737152f-3cf2-4634-9ee1-a09873faa441.jpeg"
+              alt="Foto 1"
+            />
+            <div class="photo-fallback">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#ffdce9] text-[#9e3b60] text-[11px] font-bold uppercase tracking-wider mb-2">
+                Bingkai Foto 1 • 18.12
+              </span>
+              <span class="text-3xl mb-1">🎀</span>
+              <p class="font-serif-coquette text-xl font-bold">Kenangan 1</p>
+              <p class="text-[11px] text-[#854a60] mt-1">Guna butang "Pilih 5 Foto" di atas atau letak fail di folder sama</p>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span class="font-script text-3xl text-[#943358]">Foto 1 🎀</span>
+            <a
+              href="GEM_PHOTO_B9DEB861-6B66-4F95-9C5C-4FE3BB30B6FF_L0_001_6DF0B6D9-2B13-4707-98CD-57B79BA9BA06_8737152f-3cf2-4634-9ee1-a09873faa441.jpeg"
+              download="Foto_1_18_12.jpeg"
+              class="save-trigger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#ffe3ee] hover:bg-[#fbd0e1] text-[#943358] text-xs font-bold transition-colors shrink-0"
+            >
+              <span>⬇️</span>
+              <span>Simpan Foto (Save)</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Slot 2 -->
+        <article
+          class="polaroid-card lg:rotate-1"
+          data-slot="1"
+          data-default-src="62ae1ebe-500a-408d-8776-032180f899f4.jpg"
+          data-src="62ae1ebe-500a-408d-8776-032180f899f4.jpg"
+          data-download="Foto_2_18_12.jpg"
+          data-label="Foto 2 • 18.12"
+        >
+          <div class="polaroid-photo-box" title="Buka paparan penuh">
+            <img
+              src="62ae1ebe-500a-408d-8776-032180f899f4.jpg"
+              alt="Foto 2"
+            />
+            <div class="photo-fallback">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#ffdce9] text-[#9e3b60] text-[11px] font-bold uppercase tracking-wider mb-2">
+                Bingkai Foto 2 • 18.12
+              </span>
+              <span class="text-3xl mb-1">🌸</span>
+              <p class="font-serif-coquette text-xl font-bold">Kenangan 2</p>
+              <p class="text-[11px] text-[#854a60] mt-1">Guna butang "Pilih 5 Foto" di atas atau letak fail di folder sama</p>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span class="font-script text-3xl text-[#943358]">Foto 2 🌸</span>
+            <a
+              href="62ae1ebe-500a-408d-8776-032180f899f4.jpg"
+              download="Foto_2_18_12.jpg"
+              class="save-trigger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#ffe3ee] hover:bg-[#fbd0e1] text-[#943358] text-xs font-bold transition-colors shrink-0"
+            >
+              <span>⬇️</span>
+              <span>Simpan Foto (Save)</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Slot 3 -->
+        <article
+          class="polaroid-card lg:-rotate-1"
+          data-slot="2"
+          data-default-src="7ffd9aef-b0a0-4d39-a08a-90b759e535cf.JPG"
+          data-src="7ffd9aef-b0a0-4d39-a08a-90b759e535cf.JPG"
+          data-download="Foto_3_18_12.JPG"
+          data-label="Foto 3 • 18.12"
+        >
+          <div class="polaroid-photo-box" title="Buka paparan penuh">
+            <img
+              src="7ffd9aef-b0a0-4d39-a08a-90b759e535cf.JPG"
+              alt="Foto 3"
+            />
+            <div class="photo-fallback">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#ffdce9] text-[#9e3b60] text-[11px] font-bold uppercase tracking-wider mb-2">
+                Bingkai Foto 3 • 18.12
+              </span>
+              <span class="text-3xl mb-1">💗</span>
+              <p class="font-serif-coquette text-xl font-bold">Kenangan 3</p>
+              <p class="text-[11px] text-[#854a60] mt-1">Guna butang "Pilih 5 Foto" di atas atau letak fail di folder sama</p>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span class="font-script text-3xl text-[#943358]">Foto 3 💗</span>
+            <a
+              href="7ffd9aef-b0a0-4d39-a08a-90b759e535cf.JPG"
+              download="Foto_3_18_12.JPG"
+              class="save-trigger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#ffe3ee] hover:bg-[#fbd0e1] text-[#943358] text-xs font-bold transition-colors shrink-0"
+            >
+              <span>⬇️</span>
+              <span>Simpan Foto (Save)</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Slot 4 -->
+        <article
+          class="polaroid-card lg:rotate-2 lg:col-start-1 lg:translate-x-1/2"
+          data-slot="3"
+          data-default-src="GEM_PHOTO_867A6D73-86BF-4DD7-BFD0-1911556445EF_L0_001_88CAC210-1334-4C21-A2C5-B77A65C5721B_67c4a394-efe5-4353-bd8e-7b23740f8fbd.jpeg"
+          data-src="GEM_PHOTO_867A6D73-86BF-4DD7-BFD0-1911556445EF_L0_001_88CAC210-1334-4C21-A2C5-B77A65C5721B_67c4a394-efe5-4353-bd8e-7b23740f8fbd.jpeg"
+          data-download="Foto_4_18_12.jpeg"
+          data-label="Foto 4 • 18.12"
+        >
+          <div class="polaroid-photo-box" title="Buka paparan penuh">
+            <img
+              src="GEM_PHOTO_867A6D73-86BF-4DD7-BFD0-1911556445EF_L0_001_88CAC210-1334-4C21-A2C5-B77A65C5721B_67c4a394-efe5-4353-bd8e-7b23740f8fbd.jpeg"
+              alt="Foto 4"
+            />
+            <div class="photo-fallback">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#ffdce9] text-[#9e3b60] text-[11px] font-bold uppercase tracking-wider mb-2">
+                Bingkai Foto 4 • 18.12
+              </span>
+              <span class="text-3xl mb-1">🌷</span>
+              <p class="font-serif-coquette text-xl font-bold">Kenangan 4</p>
+              <p class="text-[11px] text-[#854a60] mt-1">Guna butang "Pilih 5 Foto" di atas atau letak fail di folder sama</p>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span class="font-script text-3xl text-[#943358]">Foto 4 🌷</span>
+            <a
+              href="GEM_PHOTO_867A6D73-86BF-4DD7-BFD0-1911556445EF_L0_001_88CAC210-1334-4C21-A2C5-B77A65C5721B_67c4a394-efe5-4353-bd8e-7b23740f8fbd.jpeg"
+              download="Foto_4_18_12.jpeg"
+              class="save-trigger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#ffe3ee] hover:bg-[#fbd0e1] text-[#943358] text-xs font-bold transition-colors shrink-0"
+            >
+              <span>⬇️</span>
+              <span>Simpan Foto (Save)</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Slot 5 -->
+        <article
+          class="polaroid-card lg:-rotate-2 lg:col-start-2 lg:translate-x-1/2"
+          data-slot="4"
+          data-default-src="GEM_PHOTO_DE4BF3A7-278F-4274-9ACA-E5310F8A000B_L0_001_21DF8079-076A-4844-80BC-3F191EBEFCD1_5baf0955-5d15-40cc-aae9-b536a1a05989.jpeg"
+          data-src="GEM_PHOTO_DE4BF3A7-278F-4274-9ACA-E5310F8A000B_L0_001_21DF8079-076A-4844-80BC-3F191EBEFCD1_5baf0955-5d15-40cc-aae9-b536a1a05989.jpeg"
+          data-download="Foto_5_18_12.jpeg"
+          data-label="Foto 5 • 18.12"
+        >
+          <div class="polaroid-photo-box" title="Buka paparan penuh">
+            <img
+              src="GEM_PHOTO_DE4BF3A7-278F-4274-9ACA-E5310F8A000B_L0_001_21DF8079-076A-4844-80BC-3F191EBEFCD1_5baf0955-5d15-40cc-aae9-b536a1a05989.jpeg"
+              alt="Foto 5"
+            />
+            <div class="photo-fallback">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#ffdce9] text-[#9e3b60] text-[11px] font-bold uppercase tracking-wider mb-2">
+                Bingkai Foto 5 • 18.12
+              </span>
+              <span class="text-3xl mb-1">💖</span>
+              <p class="font-serif-coquette text-xl font-bold">Kenangan 5</p>
+              <p class="text-[11px] text-[#854a60] mt-1">Guna butang "Pilih 5 Foto" di atas atau letak fail di folder sama</p>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span class="font-script text-3xl text-[#943358]">Foto 5 💖</span>
+            <a
+              href="GEM_PHOTO_DE4BF3A7-278F-4274-9ACA-E5310F8A000B_L0_001_21DF8079-076A-4844-80BC-3F191EBEFCD1_5baf0955-5d15-40cc-aae9-b536a1a05989.jpeg"
+              download="Foto_5_18_12.jpeg"
+              class="save-trigger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#ffe3ee] hover:bg-[#fbd0e1] text-[#943358] text-xs font-bold transition-colors shrink-0"
+            >
+              <span>⬇️</span>
+              <span>Simpan Foto (Save)</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXACT MALAY BIRTHDAY LETTER -->
+    <section id="letter" class="py-10 fade-up">
+      <div class="lace-border rounded-3xl max-w-3xl mx-auto overflow-hidden">
+        <div class="lace-top-trim"></div>
+        <div class="p-6 sm:p-10 md:p-12">
+          <div class="text-center mb-6">
+            <span class="text-3xl">💌</span>
+            <h2 class="font-serif-coquette text-3xl sm:text-5xl font-bold text-[#943358] mt-1">
+              Surat Istimewa Untuk Baby
+            </h2>
+            <div class="w-28 h-0.5 bg-gradient-to-r from-transparent via-[#e089aa] to-transparent mx-auto mt-3"></div>
+          </div>
+
+          <div class="space-y-5 text-[15px] sm:text-base leading-relaxed text-[#4b2836]">
+            <p>Finally, 18.12 dah sampai! Birthday girl dah bertambah umur hehe. 🥳💕 Tak sangka masa berlalu cepat sangat. Dah lebih setahun kita kenal, dan sepanjang masa tu, baby dah jadi seseorang yang cukup istimewa dalam hidup sayang. 🫶🏻💗</p>
+
+            <p>Honestly, sayang bersyukur sebab dah jumpa dengan baby. 🥹❤️ sayang suka cara baby jadi diri sendiri. Baby yang baik hati, penyayang, manja, suka bermanja, kadang-kadang kuat merajuk, kuat marah sampai sayang pun tak tahu nak pujuk macam mana. Hahaha 😂🤏🏻 Tapi percayalah, semua tu tetap sebahagian daripada diri baby yang sayang sayang. 😘💞</p>
+
+            <p>Sempena birthday baby ni, sayang nak baby tahu yang kehadiran baby sangat sayang hargai. 🥰 Terima kasih sebab bagi sayang peluang untuk kenal baby lebih dekat, share cerita, gelak sama-sama dan lalui macam-macam moment sepanjang kita kenal. ❤️</p>
+
+            <p>Birthday baby pula jatuh dekat hujung tahun. Jadi sebelum tahun ni betul-betul berakhir, sayang harap baby dapat tinggalkan segala kesedihan dan perkara yang pernah buat baby penat. Semoga tahun baru nanti bawa lebih banyak kebahagiaan, rezeki, kejayaan dan perkara yang baby selalu impikan. 🤲🏻✨🌷</p>
+
+            <p>Sayang tak janji semuanya akan sentiasa indah, tapi sayang harap kita dapat terus cipta lebih banyak kenangan bersama. Sayang nak tengok baby happy, berjaya dengan apa yang baby impikan dan terus jadi perempuan yang penuh dengan kasih sayang macam yang sayang kenal. 🥺❤️</p>
+
+            <p>And one more thing, jangan pernah rasa baby tak cukup baik tau. Dekat mata sayang, baby ada keistimewaan sendiri yang tak boleh digantikan dengan orang lain. 🫂💗</p>
+
+            <p class="font-semibold text-[#943358] pt-1">Happy birthday, my favourite girl! 🎀👸🏻 Thank you for being part of my life. I hope I get to celebrate many more birthdays with you. I love you, baby! ❤️😘💋</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING INTERACTIVE SECTION -->
+    <footer class="pt-6 pb-8 text-center fade-up">
+      <button
+        id="hugKissBtn"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#d8638d] to-[#eb8cb0] text-white font-semibold text-base sm:text-lg shadow-lg shadow-[#d8638d]/30 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+      >
+        Hantar Peluk &amp; Cium 🫂💋
+      </button>
+
+      <p class="mt-9 text-xs sm:text-sm text-[#8a5469]">
+        🎀 18.12 • Coquette Birthday Gift • View-Only Edition 💗
+      </p>
+    </footer>
+  </main>
+
+  <!-- VIEW-ONLY LIGHTBOX MODAL WITH SAVE BUTTON -->
+  <div id="lightboxModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Paparan Penuh Foto">
+    <div class="bg-white rounded-3xl p-4 sm:p-5 max-w-md w-full shadow-2xl relative text-center border border-[#f2c2d4]">
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-[#9e3b60] text-white font-bold shadow-md hover:bg-[#7e2b4a] cursor-pointer"
+        aria-label="Tutup"
+      >
+        ✕
+      </button>
+
+      <div class="rounded-2xl overflow-hidden bg-[#fff0f6] max-h-[62vh] flex items-center justify-center relative min-h-[240px]">
+        <img id="lightboxImg" src="" alt="Foto Kenangan" class="w-full h-auto max-h-[62vh] object-contain" />
+        <div id="lightboxFallback" class="py-12 px-5 text-[#9e3b60]" style="display: none;">
+          <div class="text-4xl mb-2">🎀</div>
+          <p id="lightboxFallbackTitle" class="font-serif-coquette text-2xl font-bold"></p>
+          <p class="text-xs text-[#7d495d] mt-1">Gunakan butang "Pilih 5 Foto" atau letak fail di sebelah index.html</p>
+        </div>
+      </div>
+
+      <p id="lightboxCaption" class="font-script text-3xl text-[#943358] mt-3"></p>
+
+      <a
+        id="lightboxSaveBtn"
+        href="#"
+        download
+        class="inline-flex items-center justify-center gap-2 mt-3 px-6 py-2.5 rounded-full bg-[#ffe3ee] hover:bg-[#fbd0e1] text-[#943358] font-bold text-sm transition-colors"
+      >
+        <span>⬇️</span>
+        <span>Simpan Foto (Save)</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="sweetToast" role="status" aria-live="polite">
+    Peluk &amp; cium 🫂💋 sudah dihantar untuk baby sayang! Happy Birthday 18.12! 💕
+  </div>
+
+  <!-- FLOATING COQUETTE MINI MUSIC PLAYER -->
+  <div class="music-widget" id="musicWidget" aria-label="Pemain Muzik">
+    <div class="vinyl-disc" id="vinylDisc" title="Happy Birthday Song">
+      <span class="text-[10px]">🎀</span>
+    </div>
+    <div class="min-w-0 pr-1">
+      <p id="musicTitle" class="text-xs font-bold text-[#943358] truncate max-w-[125px] sm:max-w-[150px]">
+        Happy Birthday Song 🎵
+      </p>
+      <p id="musicSubtitle" class="text-[10px] text-[#8a5469] truncate">
+        Tekan main untuk dengar
+      </p>
+    </div>
+    <button
+      id="musicToggleBtn"
+      type="button"
+      class="music-btn-circle"
+      title="Main Muzik"
+      aria-label="Main Muzik"
+    >
+      ▶️
+    </button>
+    <button
+      id="musicMuteBtn"
+      type="button"
+      class="music-btn-circle"
+      title="Senyap / Bunyi"
+      aria-label="Senyap atau Bunyi"
+    >
+      🔊
+    </button>
+    <label
+      class="music-btn-circle"
+      title="Pilih Lagu (.mp3)"
+      aria-label="Pilih Lagu (.mp3)"
+    >
+      <span>📂</span>
+      <input id="customSongInput" type="file" accept="audio/*" class="sr-only" />
+    </label>
+  </div>
+
+  <audio id="bgAudio" src="song.mp3" loop preload="auto"></audio>
+
+  <script>
+    const EXACT_FILENAMES = [
+      'GEM_PHOTO_B9DEB861-6B66-4F95-9C5C-4FE3BB30B6FF_L0_001_6DF0B6D9-2B13-4707-98CD-57B79BA9BA06_8737152f-3cf2-4634-9ee1-a09873faa441.jpeg',
+      '62ae1ebe-500a-408d-8776-032180f899f4.jpg',
+      '7ffd9aef-b0a0-4d39-a08a-90b759e535cf.JPG',
+      'GEM_PHOTO_867A6D73-86BF-4DD7-BFD0-1911556445EF_L0_001_88CAC210-1334-4C21-A2C5-B77A65C5721B_67c4a394-efe5-4353-bd8e-7b23740f8fbd.jpeg',
+      'GEM_PHOTO_DE4BF3A7-278F-4274-9ACA-E5310F8A000B_L0_001_21DF8079-076A-4844-80BC-3F191EBEFCD1_5baf0955-5d15-40cc-aae9-b536a1a05989.jpeg'
+    ];
+
+    const STORAGE_KEY = 'birthday_1812_local_photos_v1';
+
+    // 1. Floating coquette ribbons and hearts
+    function spawnAmbientFloats() {
+      const layer = document.getElementById('ambientLayer');
+      const glyphs = ['🎀', '💗', '💕', '✨', '🌷'];
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement('span');
+        span.className = 'float-item';
+        span.textContent = glyphs[i % glyphs.length];
+        span.style.left = (Math.random() * 100) + 'vw';
+        span.style.fontSize = (14 + Math.random() * 16) + 'px';
+        span.style.animationDuration = (13 + Math.random() * 13) + 's';
+        span.style.animationDelay = (-Math.random() * 20) + 's';
+        layer.appendChild(span);
+      }
+    }
+
+    // 2. Heart & ribbon burst effect
+    function burstHearts(x, y, total = 34) {
+      const icons = ['🎀', '💖', '💕', '💋', '🫂', '✨', '💗'];
+      for (let i = 0; i < total; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-heart';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.35;
+        const dist = 90 + Math.random() * 185;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--dy', (Math.sin(angle) * dist - 35) + 'px');
+        el.style.setProperty('--rot', ((Math.random() - 0.5) * 360) + 'deg');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1750);
+      }
+    }
+
+    // Toast notification
+    const sweetToast = document.getElementById('sweetToast');
+    let toastTimeout;
+    function showToast(message) {
+      sweetToast.textContent = message;
+      sweetToast.classList.add('visible');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        sweetToast.classList.remove('visible');
+      }, 3600);
+    }
+
+    // 3. Envelope cover interaction
+    const giftCover = document.getElementById('giftCover');
+    const openGiftBtn = document.getElementById('openGiftBtn');
+    openGiftBtn.addEventListener('click', () => {
+      const rect = openGiftBtn.getBoundingClientRect();
+      burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2, 36);
+      // Auto-play romantic birthday music when opening the gift
+      if (typeof startMusic === 'function') {
+        startMusic();
+      }
+      setTimeout(() => {
+        giftCover.classList.add('opened');
+      }, 220);
+    });
+
+    // 4. Scroll reveal animation
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.fade-up').forEach((node) => revealObserver.observe(node));
+
+    // 5. Local photo loader, auto-filename matching, and fallback handling
+    const helperStatusText = document.getElementById('helperStatusText');
+    const bulkPhotoInput = document.getElementById('bulkPhotoInput');
+    const resetLocalPhotosBtn = document.getElementById('resetLocalPhotosBtn');
+
+    function getSavedDataUrls() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [null, null, null, null, null];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length === 5 ? parsed : [null, null, null, null, null];
+      } catch (err) {
+        return [null, null, null, null, null];
+      }
+    }
+
+    function saveDataUrls(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (err) {
+        showToast('Saiz gambar besar — foto tetap dipaparkan untuk sesi ini 💗');
+      }
+    }
+
+    function applySourceToSlot(slotIndex, src) {
+      const card = document.querySelector(`.polaroid-card[data-slot="${slotIndex}"]`);
+      if (!card) return;
+      const img = card.querySelector('.polaroid-photo-box img');
+      const fallback = card.querySelector('.photo-fallback');
+      const saveLink = card.querySelector('.save-trigger');
+
+      card.setAttribute('data-src', src);
+      if (saveLink) {
+        saveLink.setAttribute('href', src);
+      }
+
+      fallback.classList.add('hidden-fallback');
+      img.style.display = 'block';
+      img.onload = () => {
+        fallback.classList.add('hidden-fallback');
+        img.style.display = 'block';
+      };
+      img.onerror = () => {
+        img.style.display = 'none';
+        fallback.classList.remove('hidden-fallback');
+      };
+      img.src = src;
+    }
+
+    function syncAllSlots() {
+      const savedList = getSavedDataUrls();
+      let loadedCount = 0;
+
+      for (let i = 0; i < 5; i++) {
+        const card = document.querySelector(`.polaroid-card[data-slot="${i}"]`);
+        const defaultSrc = card ? card.getAttribute('data-default-src') : EXACT_FILENAMES[i];
+        const chosenSrc = savedList[i] || defaultSrc;
+        if (savedList[i]) loadedCount++;
+        applySourceToSlot(i, chosenSrc);
+      }
+
+      if (loadedCount > 0) {
+        helperStatusText.textContent = `${loadedCount}/5 foto dimuatkan daripada peranti awak dan sedia disimpan.`;
+      } else {
+        helperStatusText.textContent =
+          'Pilih foto dari peranti atau letak fail gambar dalam folder yang sama dengan index.html.';
+      }
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    bulkPhotoInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('image/'));
+      if (!files.length) return;
+
+      const currentSaved = getSavedDataUrls();
+      const matchedSlots = new Set();
+      const unmatchedFiles = [];
+
+      // 1. Auto-match exact or base filename
+      for (const file of files) {
+        const exactIdx = EXACT_FILENAMES.findIndex((name) => name === file.name);
+        if (exactIdx !== -1 && !matchedSlots.has(exactIdx)) {
+          currentSaved[exactIdx] = await readFileAsDataUrl(file);
+          matchedSlots.add(exactIdx);
+        } else {
+          unmatchedFiles.push(file);
+        }
+      }
+
+      // 2. Fill remaining slots sequentially
+      let nextSlot = 0;
+      for (const file of unmatchedFiles) {
+        while (nextSlot < 5 && matchedSlots.has(nextSlot)) {
+          nextSlot++;
+        }
+        if (nextSlot < 5) {
+          currentSaved[nextSlot] = await readFileAsDataUrl(file);
+          matchedSlots.add(nextSlot);
+          nextSlot++;
+        }
+      }
+
+      saveDataUrls(currentSaved);
+      syncAllSlots();
+      showToast('Foto kenangan 18.12 berjaya dimuatkan! 💕');
+      bulkPhotoInput.value = '';
+    });
+
+    resetLocalPhotosBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        // ignore storage error
+      }
+      syncAllSlots();
+      showToast('Kembali ke padanan nama fail asal 🎀');
+    });
+
+    // 6. View-only Lightbox with Save button
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxFallback = document.getElementById('lightboxFallback');
+    const lightboxFallbackTitle = document.getElementById('lightboxFallbackTitle');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxSaveBtn = document.getElementById('lightboxSaveBtn');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+    function openLightboxFromCard(card) {
+      const src = card.getAttribute('data-src');
+      const downloadName = card.getAttribute('data-download') || `Foto_18_12.jpg`;
+      const label = card.getAttribute('data-label') || 'Kenangan 18.12';
+
+      lightboxCaption.textContent = label;
+      lightboxFallbackTitle.textContent = label;
+      lightboxSaveBtn.setAttribute('href', src);
+      lightboxSaveBtn.setAttribute('download', downloadName);
+
+      lightboxImg.style.display = 'block';
+      lightboxFallback.style.display = 'none';
+      lightboxImg.src = src;
+      lightboxImg.onerror = () => {
+        lightboxImg.style.display = 'none';
+        lightboxFallback.style.display = 'block';
+      };
+
+      lightboxModal.classList.add('active');
+    }
+
+    document.querySelectorAll('.polaroid-card').forEach((card) => {
+      const box = card.querySelector('.polaroid-photo-box');
+      if (box) {
+        box.addEventListener('click', () => openLightboxFromCard(card));
+      }
+    });
+
+    document.querySelectorAll('.save-trigger').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showToast('Menyimpan foto kenangan 18.12... 💖');
+      });
+    });
+
+    lightboxSaveBtn.addEventListener('click', () => {
+      showToast('Menyimpan foto kenangan 18.12... 💖');
+    });
+
+    closeLightboxBtn.addEventListener('click', () => lightboxModal.classList.remove('active'));
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.remove('active');
+    });
+
+    // 7. Closing "Hantar Peluk & Cium 🫂💋" button
+    const hugKissBtn = document.getElementById('hugKissBtn');
+    hugKissBtn.addEventListener('click', () => {
+      const rect = hugKissBtn.getBoundingClientRect();
+      burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2, 40);
+      showToast('Peluk & cium 🫂💋 dihantar untuk baby sayang! Happy Birthday 18.12! 💕');
+    });
+
+    // 8. Coquette Mini Music Player (song.mp3 / custom .mp3 + Web Audio Music-Box Fallback)
+    const vinylDisc = document.getElementById('vinylDisc');
+    const musicTitle = document.getElementById('musicTitle');
+    const musicSubtitle = document.getElementById('musicSubtitle');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicMuteBtn = document.getElementById('musicMuteBtn');
+    const customSongInput = document.getElementById('customSongInput');
+    const bgAudio = document.getElementById('bgAudio');
+
+    let isMusicPlaying = false;
+    let isMuted = false;
+    let usingCustomOrFileAudio = false;
+    let audioCtx = null;
+    let masterGain = null;
+    let melodyTimer = null;
+    let noteIndex = 0;
+
+    // Gentle Happy Birthday music-box melody (frequency in Hz, duration in ms)
+    const BIRTHDAY_MELODY = [
+      [261.63, 360], [261.63, 180], [293.66, 520], [261.63, 520], [349.23, 520], [329.63, 920],
+      [261.63, 360], [261.63, 180], [293.66, 520], [261.63, 520], [392.00, 520], [349.23, 920],
+      [261.63, 360], [261.63, 180], [523.25, 520], [440.00, 520], [349.23, 520], [329.63, 520], [293.66, 860],
+      [466.16, 360], [466.16, 180], [440.00, 520], [349.23, 520], [392.00, 520], [349.23, 1050]
+    ];
+
+    function updateMusicUI() {
+      if (isMusicPlaying) {
+        vinylDisc.classList.add('spinning');
+        musicToggleBtn.textContent = '⏸️';
+        musicToggleBtn.title = 'Berhenti';
+        musicToggleBtn.setAttribute('aria-label', 'Berhenti');
+        musicSubtitle.textContent = isMuted ? 'Disenyapkan' : 'Sedang dimainkan';
+      } else {
+        vinylDisc.classList.remove('spinning');
+        musicToggleBtn.textContent = '▶️';
+        musicToggleBtn.title = 'Main Muzik';
+        musicToggleBtn.setAttribute('aria-label', 'Main Muzik');
+        musicSubtitle.textContent = 'Berhenti';
+      }
+      musicMuteBtn.textContent = isMuted ? '🔇' : '🔊';
+      bgAudio.muted = isMuted;
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.14, audioCtx.currentTime, 0.05);
+      }
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = isMuted ? 0 : 0.14;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return true;
+    }
+
+    function playMusicBoxNote(freq, durationMs) {
+      if (!ensureAudioContext()) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const overtone = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      overtone.type = 'triangle';
+      overtone.frequency.setValueAtTime(freq * 2, now);
+
+      const dur = durationMs / 1000;
+      noteGain.gain.setValueAtTime(0.0001, now);
+      noteGain.gain.exponentialRampToValueAtTime(0.6, now + 0.02);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.15);
+
+      const overtoneGain = audioCtx.createGain();
+      overtoneGain.gain.value = 0.15;
+
+      osc.connect(noteGain);
+      overtone.connect(overtoneGain);
+      overtoneGain.connect(noteGain);
+      noteGain.connect(masterGain);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + dur * 1.2);
+      overtone.stop(now + dur * 1.2);
+    }
+
+    function stopMelodyLoop() {
+      if (melodyTimer) {
+        clearTimeout(melodyTimer);
+        melodyTimer = null;
+      }
+    }
+
+    function startMelodyLoop() {
+      stopMelodyLoop();
+      if (!ensureAudioContext()) return;
+
+      const step = () => {
+        if (!isMusicPlaying || usingCustomOrFileAudio) return;
+        const [freq, dur] = BIRTHDAY_MELODY[noteIndex];
+        playMusicBoxNote(freq, dur);
+        noteIndex = (noteIndex + 1) % BIRTHDAY_MELODY.length;
+        melodyTimer = setTimeout(step, dur + 70);
+      };
+      step();
+    }
+
+    async function startMusic() {
+      isMusicPlaying = true;
+      bgAudio.volume = 0.55;
+      bgAudio.muted = isMuted;
+
+      // Try local song.mp3 or user-selected audio first
+      try {
+        await bgAudio.play();
+        usingCustomOrFileAudio = true;
+        stopMelodyLoop();
+      } catch (err) {
+        // Seamlessly fall back to built-in Web Audio music-box melody
+        usingCustomOrFileAudio = false;
+        bgAudio.pause();
+        startMelodyLoop();
+      }
+      updateMusicUI();
+    }
+
+    function pauseMusic() {
+      isMusicPlaying = false;
+      bgAudio.pause();
+      stopMelodyLoop();
+      updateMusicUI();
+    }
+
+    musicToggleBtn.addEventListener('click', () => {
+      if (isMusicPlaying) {
+        pauseMusic();
+      } else {
+        startMusic();
+      }
+    });
+
+    musicMuteBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      updateMusicUI();
+    });
+
+    customSongInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      stopMelodyLoop();
+      usingCustomOrFileAudio = true;
+      bgAudio.src = objectUrl;
+      musicTitle.textContent = file.name.replace(/\.[^/.]+$/, '');
+      startMusic();
+      showToast('Lagu pilihan berjaya dimainkan! 🎵');
+    });
+
+    // Initialize ambient hearts and photo slots
+    spawnAmbientFloats();
+    syncAllSlots();
+  </script>
+</body>
+</html>
